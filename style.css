@@ -1568,3 +1568,142 @@ body {
     }
 }
 
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+.main-content {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+    min-width: 0;
+}
+
+
+/* Tablet */
+
+@media screen and (max-width: 1024px) {
+
+    .page-content {
+        padding: 20px;
+    }
+
+    .sensor-grid,
+    .monitoring-grid,
+    .overview-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .insight-grid,
+    .details-grid,
+    .notification-grid,
+    .analysis-result-grid,
+    .analysis-information-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* Mobile */
+
+@media screen and (max-width: 768px) {
+
+    .dashboard-container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        box-sizing: border-box;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 8px;
+    }
+
+    .sidebar nav a {
+        white-space: nowrap;
+    }
+
+    .sidebar-footer,
+    .workspace-title {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .page-content {
+        padding: 16px;
+    }
+
+    .top-bar,
+    .page-heading,
+    .monitoring-bar,
+    .monitoring-controls,
+    .overview-motor-bar,
+    .historical-filter,
+    .historical-chart-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .page-content h1 {
+        font-size: 24px;
+    }
+
+    .sensor-grid,
+    .overview-summary,
+    .notification-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .monitoring-grid,
+    .monitoring-summary,
+    .notification-grid,
+    .details-grid,
+    .insight-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-container {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .chart-container,
+    .historical-chart-container {
+        min-width: 0;
+        width: 100%;
+    }
+
+}
+
+
+/* Small Mobile */
+
+@media screen and (max-width: 480px) {
+
+    .notification-summary,
+    .historical-filter {
+        grid-template-columns: 1fr;
+    }
+
+    .sensor-card {
+        padding: 16px;
+    }
+
+    .sensor-card h2 {
+        font-size: 24px;
+    }
+
+}
