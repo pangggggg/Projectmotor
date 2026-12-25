@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MotorSense</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- Left Side -->
+        <div class="login-left">
+
+            <h1>◉ MotorSense</h1>
+
+            <div class="login-intro">
+
+                <p class="tagline">
+                    HEALTHIER MOTORS.<br>
+                    CLEARER DECISIONS.
+                </p>
+
+                <h2>
+                    Know your motor.<br>
+                    Before it stops.
+                </h2>
+
+                <p class="description">
+                    Real-time signals and AI-assisted insights,
+                    in one connected workspace.
+                </p>
+
+            </div>
+
+            <!-- Motor Preview -->
+            <div class="motor-preview">
+
+                <p>MTR-01 / INDUCTION MOTOR</p>
+
+                <div class="preview-grid">
+
+                    <div>
+                        <p>Current</p>
+                        <h3>4.82 A</h3>
+                    </div>
+
+                    <div>
+                        <p>Speed</p>
+                        <h3>1,482 rpm</h3>
+                    </div>
+
+                    <div>
+                        <p>Vibration</p>
+                        <h3>0.12 g</h3>
+                    </div>
+
+                </div>
+
+                <p class="preview-note">
+                    Illustrative sensor readings
+                </p>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="login-footer">
+
+                <p>AI-based Motor Condition Analysis System</p>
+                <p>Final year project · Web application</p>
+
+            </div>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="login-right">
+
+            <div class="login-content">
+
+                <span class="workspace-label">
+                    LABORATORY WORKSPACE
+                </span>
+
+                <h2>Welcome back</h2>
+
+                <p class="login-description">
+                    Sign in to monitor your motors.
+                </p>
+
+                <form class="login-form">
+
+                    <label for="username">Username</label>
+
+                    <input type="text"
+                           id="username"
+                           placeholder="Enter your username"
+                           required>
+
+                    <label for="password">Password</label>
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Enter your password"
+                           required>
+
+                    <button type="submit">Sign in</button>
+
+                    <p id="error-message"></p>
+
+                </form>
+
+                <p class="access-note">
+                    Need access? Contact your administrator.
+                </p>
+
+            </div>
+
+            <p class="security-note">
+                Access for administrators, engineers,
+                operators and viewers.
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

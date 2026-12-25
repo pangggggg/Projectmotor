@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MotorSense - AI Analysis</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h2>◉ MotorSense</h2>
+                <p>MOTOR CONDITION ANALYSIS</p>
+            </div>
+
+            <p class="workspace-title">WORKSPACE</p>
+
+            <nav>
+                <a href="dashboard.html">Overview</a>
+                <a href="monitoring.html">Real-time monitoring</a>
+                <a href="historical.html">Historical data</a>
+                <a href="analysis.html" class="active">AI analysis</a>
+                <a href="notifications.html">Notifications</a>
+                <a href="settings.html">System settings</a>
+                <a href="users.html">Users &amp; Access</a>
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <p>FINAL YEAR PROJECT</p>
+
+                <h4>Motor laboratory</h4>
+
+                <p>Administrator · Demo</p>
+
+                <a href="index.html" class="logout-button">
+                    Log out
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="top-bar">
+
+                <p>Laboratory / Motor condition</p>
+
+                <div class="top-bar-right">
+                    <span class="demo-badge">Demo data</span>
+                    <p>23 Dec 2026</p>
+                    <span class="profile">AD</span>
+                </div>
+
+            </header>
+
+            <!-- historical Content -->
+            <div class="page-content">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>AI analysis</h1>
+                        <p>Turn sensor windows into understandable condition insights.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Analysis Status -->
+
+                <div class="analysis-bar">
+
+                    <select class="motor-label" id="analysisMotor">
+
+                        <option value="MTR-01">
+                            MTR-01 · Lab bench A
+                        </option>
+
+                    </select>
+
+
+                    <span class="connection-status">
+                        Analysis complete
+                    </span>
+
+                    <span class="analysis-window">
+                        Window: 12:25 – 12:30 · 23 Dec 2026
+                    </span>
+
+                </div>
+
+                <!-- Health Score and Analysis Result -->
+
+                <div class="analysis-result-grid">
+
+                    <div class="health-card">
+
+                        <p class="health-label">
+                            MOTOR HEALTH SCORE
+                        </p>
+
+                        <h2 id="analysisScore">68</h2>
+
+                        <p class="health-condition">
+                            out of 100 · Attention required
+                        </p>
+
+                        <p class="health-description">
+                            Score generated from the selected
+                            sensor window.
+                        </p>
+
+                    </div>
+
+                    <div class="analysis-result-card">
+
+                        <div class="analysis-result-header">
+
+                            <h2>Possible bearing anomaly</h2>
+
+                            <span class="status-warning">
+                                Warning
+                            </span>
+
+                        </div>
+
+                        <h3>Model confidence: 92.4%</h3>
+
+                        <p>
+                            Vibration RMS is elevated compared with
+                            the selected warning limit.
+                            Review the signals and inspect
+                            the bearing condition.
+                        </p>
+
+                        <hr>
+
+                        <h4>Suggested next step</h4>
+
+                        <p>
+                            Check mounting and bearing condition;
+                            compare with a fresh sensor window.
+                        </p>
+
+                        <a href="historical.html" class="review-button">
+                            View sensor history
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Analysis Information -->
+
+                <div class="analysis-information-grid">
+
+                    <!-- Signals Behind This Result -->
+
+                    <div class="analysis-signal-card">
+
+                        <h3>Signals behind this result</h3>
+
+                        <div class="table-container">
+
+                            <table class="analysis-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>Window value</th>
+                                        <th>Reference</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>Vibration X RMS</td>
+                                        <td>0.34 g</td>
+                                        <td>Warning &gt; 0.30 g</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Electrical current</td>
+                                        <td>5.31 A</td>
+                                        <td>Rated 6.00 A</td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td>Rotational speed</td>
+                                        <td>1465 rpm</td>
+                                        <td>Rated 1500 rpm</td>
+                                    </tr>
+
+                                </tbody>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p class="analysis-note">
+                            Limits shown are examples for the prototype.
+                        </p>
+
+                    </div>
+
+                    <!-- Analysis Details -->
+
+                    <div class="analysis-detail-card">
+
+                        <h3>Analysis details</h3>
+
+                        <div class="analysis-detail-row">
+                            <span>Model</span>
+                            <span>Motor condition classifier</span>
+                        </div>
+
+                        <div class="analysis-detail-row">
+                            <span>Version</span>
+                            <span>Demo v1.0</span>
+                        </div>
+
+                        <div class="analysis-detail-row">
+                            <span>Analyzed</span>
+                            <span>23 Dec 2026, 12:30</span>
+                        </div>
+
+                        <div class="analysis-detail-row">
+                            <span>Analysis ID</span>
+                            <span>AN-0027</span>
+                        </div>
+
+                        <hr>
+
+                        <p class="analysis-note">
+                            AI output supports inspection.
+                            A predicted fault is not a confirmed diagnosis.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Demo Notice -->
+
+                <div class="analysis-demo-note">
+
+                    Demo result · Health score and confidence
+                    are illustrative;
+                    connect your trained model for actual results.
+
+                </div>
+
+            </div> <!-- ปิด page-content -->
+
+    </div> <!-- ปิด dashboard-container -->
+
+    </main> <!-- ปิด main-content -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13"></script>
+    <script src="analysis.js"></script>
+
+</body>
+</html>

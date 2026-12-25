@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MotorSense - Historical Data</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h2>◉ MotorSense</h2>
+                <p>MOTOR CONDITION ANALYSIS</p>
+            </div>
+
+            <p class="workspace-title">WORKSPACE</p>
+
+            <nav>
+                <a href="dashboard.html">Overview</a>
+                <a href="monitoring.html">Real-time monitoring</a>
+                <a href="historical.html" class="active">Historical data</a>
+                <a href="analysis.html">AI analysis</a>
+                <a href="notifications.html">Notifications</a>
+                <a href="settings.html">System settings</a>
+                <a href="users.html">Users &amp; Access</a>
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <p>FINAL YEAR PROJECT</p>
+
+                <h4>Motor laboratory</h4>
+
+                <p>Administrator · Demo</p>
+
+                <a href="index.html" class="logout-button">
+                    Log out
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="top-bar">
+
+                <p>Laboratory / Motor condition</p>
+
+                <div class="top-bar-right">
+                    <span class="demo-badge">Demo data</span>
+                    <p>23 Dec 2026</p>
+                    <span class="profile">AD</span>
+                </div>
+
+            </header>
+
+            <!-- historical Content -->
+            <div class="page-content">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Historical data</h1>
+                        <p>Explore previous readings and export data for your report.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Historical Filter -->
+
+                <div class="historical-filter">
+
+                    <div class="filter-group">
+                        <label for="motorSelect">Motor</label>
+
+                        <select id="motorSelect">
+                            <option value="MTR-01">
+                                MTR-01 · Lab bench A
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="startDate">Start date and time</label>
+
+                        <input type="text" id="startDate" value="2026-12-23T10:00">
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="endDate">End date and time</label>
+
+                        <input type="text" id="endDate" value="2026-12-23T10:30">
+                    </div>
+
+                    <button id="applyFilter" class="filter-button">
+                        Apply filters
+                    </button>
+
+                </div>
+
+                <!-- Historical Chart -->
+
+                <div class="historical-chart-card">
+
+                    <div class="historical-chart-header">
+
+                        <h3 id="chartTitle">Current over time</h3>
+
+                        <div class="historical-chart-controls">
+
+                            <select id="signalSelect">
+                                <option value="current">Current</option>
+                                <option value="voltage">Voltage</option>
+                                <option value="frequency">Frequency</option>
+                                <option value="speed">Speed</option>
+                                <option value="temperature">Temperature</option>
+                                <option value="vibrationX">Vibration X</option>
+                                <option value="vibrationY">Vibration Y</option>
+                                <option value="vibrationZ">Vibration Z</option>
+                            </select>
+
+                            <button id="exportCSV" class="export-button">
+                                Export CSV
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p id="historicalPeriod">
+                        1-minute averages · 23 Dec 2026
+                    </p>
+
+                    <div class="historical-chart-container">
+                        <canvas id="historicalChart"></canvas>
+                    </div>
+
+                </div>
+
+                <!-- Recorded Readings -->
+
+                <div class="recorded-card">
+
+                    <h3>Recorded readings</h3>
+
+                    <div class="table-container">
+
+                        <table class="historical-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Current (A)</th>
+                                    <th>Speed (rpm)</th>
+                                    <th>Vib X (g)</th>
+                                    <th>Vib Y (g)</th>
+                                    <th>Vib Z (g)</th>
+                                </tr>
+                            </thead>
+
+
+                            <tbody id="historyTableBody">
+
+                                <tr>
+                                    <td>12:30:00</td>
+                                    <td>4.82</td>
+                                    <td>1482</td>
+                                    <td>0.12</td>
+                                    <td>0.09</td>
+                                    <td>0.11</td>
+                                </tr>
+
+                                <tr>
+                                    <td>13:00:00</td>
+                                    <td>4.80</td>
+                                    <td>1480</td>
+                                    <td>0.11</td>
+                                    <td>0.10</td>
+                                    <td>0.12</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="table-pagination">
+
+                        <p id="recordCount">
+                            Showing 2 sample readings
+                        </p>
+
+                        <div class="pagination-controls">
+
+                            <button id="previousPage">Previous</button>
+                            <button id="nextPage">Next</button>
+
+                        </div> <!-- ปิด pagination-controls -->
+
+                        </div> <!-- ปิด table-pagination -->
+
+                    </div> <!-- ปิด recorded-card -->
+
+                </div> <!-- ปิด page-content -->
+
+        </main> <!-- ปิด main-content -->
+
+    </div> <!-- ปิด dashboard-container -->
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13"></script>
+    <script src="historical.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MotorSense Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h2>◉ MotorSense</h2>
+                <p>MOTOR CONDITION ANALYSIS</p>
+            </div>
+
+            <p class="workspace-title">WORKSPACE</p>
+
+            <nav>
+                <a href="dashboard.html" class="active">Overview</a>
+                <a href="monitoring.html">Real-time monitoring</a>
+                <a href="historical.html">Historical data</a>
+                <a href="analysis.html">AI analysis</a>
+                <a href="notifications.html">Notifications</a>
+                <a href="settings.html">System settings</a>
+                <a href="users.html">Users & Access</a>
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <p>FINAL YEAR PROJECT</p>
+
+                <h4>Motor laboratory</h4>
+
+                <p>Administrator · Demo</p>
+
+                <a href="index.html" class="logout-button">
+                    Log out
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="top-bar">
+
+                <p>Laboratory / Motor condition</p>
+
+                <div class="top-bar-right">
+
+                    <span class="demo-badge">Demo data</span>
+                    <p>23 Dec 2026</p>
+                    <span class="profile">AD</span>
+
+                </div>
+
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="page-content">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Motor overview</h1>
+
+                        <p>A clear picture of your laboratory’s motor health.</p>
+                    </div>
+
+                    <a href="monitoring.html" class="historical-button">
+                        View monitoring
+                    </a>
+
+                </div>
+
+                <!-- Motor Summary -->
+
+                <div class="overview-summary">
+
+                    <div class="summary-item">
+                        <p>Connected motors</p>
+                        <h2>1 / 1</h2>
+                        <span>MTR-01</span>
+                    </div>
+
+                    <div class="summary-item">
+                        <p>Normal condition</p>
+                        <h2>1</h2>
+                        <span>Normal operation</span>
+                    </div>
+
+                    <div class="summary-item">
+                        <p>Needs attention</p>
+                        <h2>0</h2>
+                        <span>No motor issues</span>
+                    </div>
+
+                    <div class="summary-item">
+                        <p>Open alerts</p>
+                        <h2>0</h2>
+                        <span>No active alerts</span>
+                    </div>
+
+                </div>
+
+                <!-- Sensor Cards -->
+
+                <div class="sensor-grid">
+
+                    <div class="sensor-card">
+                        <p>Voltage</p>
+                        <h2>229.80 <span>V</span></h2>
+                    </div>
+
+                    <div class="sensor-card">
+                        <p>Current RMS</p>
+                        <h2>4.82 <span>A</span></h2>
+                    </div>
+
+                    <div class="sensor-card">
+                        <p>Frequency</p>
+                        <h2>50.00 <span>Hz</span></h2>
+                    </div>
+
+                    <div class="sensor-card">
+                        <p>Temperature</p>
+                        <h2>42.50 <span>°C</span></h2>
+                    </div>
+                    <div class="sensor-card">
+                        <p>Vibration RMS</p>
+                        <h2>0.12 <span>g</span></h2>
+                    </div>
+
+                    <div class="sensor-card">
+                        <p>Speed</p>
+                        <h2>1482 <span>rpm</span></h2>
+                    </div>
+                </div>
+
+                <!-- Current Trend and AI Insight -->
+
+                <div class="insight-grid">
+
+                    <!-- Current Trend -->
+
+                    <div class="trend-card">
+
+                        <div class="card-header">
+                            <h3>Current trend</h3>
+                            <span>MTR-01</span>
+                        </div>
+
+
+                        <p>Last 30 minutes</p>
+
+                        <div class="trend-chart-container">
+
+                            <canvas id="currentChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- AI Insight -->
+
+                    <div class="ai-card">
+
+                        <p class="ai-label">LATEST AI INSIGHT</p>
+
+                        <h2>MTR-01 needs a closer look</h2>
+
+                        <p class="ai-description">Possible bearing anomaly</p>
+
+                        <div class="health-score">
+
+                            <h2>68 / 100</h2>
+
+                            <div class="confidence">
+
+                                <p>92.4%</p>
+                                <span>confidence</span>
+                            </div>
+                        </div>
+
+                        <p class="ai-note"> Analyzed at 12:30 · Sample result</p>
+
+                        <a href="analysis.html" class="review-button">
+                            Review analysis
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Motor Information -->
+
+                <div class="motor-information">
+
+                    <div class="card-header">
+
+                        <h3>Your motor</h3>
+                        <span>1 motor</span>
+
+                    </div>
+
+                    <div class="table-container">
+
+                        <table class="motor-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Motor / Location</th>
+                                    <th>Status</th>
+                                    <th>Current RMS</th>
+                                    <th>Speed</th>
+                                    <th>Vibration RMS</th>
+                                    <th>Last seen</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <p>MTR-01 , Lab bench A</p>
+                                    </td>
+
+                                    <td>
+                                        <span class="status-normal">Normal</span>
+                                    </td>
+
+                                    <td>4.82 A</td>
+                                    <td>1482 rpm</td>
+                                    <td>0.12 g</td>
+                                    <td>12:30:00</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="snapshot">
+                        Snapshot: 23 Dec 2026 , 12:30:00 · Demo data. Offline readings are not current.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+
+</html>

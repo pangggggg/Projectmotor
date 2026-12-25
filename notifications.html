@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MotorSense - Notifications</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h2>◉ MotorSense</h2>
+                <p>MOTOR CONDITION ANALYSIS</p>
+            </div>
+
+            <p class="workspace-title">WORKSPACE</p>
+
+            <nav>
+                <a href="dashboard.html">Overview</a>
+                <a href="monitoring.html">Real-time monitoring</a>
+                <a href="historical.html">Historical data</a>
+                <a href="analysis.html">AI analysis</a>
+                <a href="notifications.html" class="active">Notifications</a>
+                <a href="settings.html">System settings</a>
+                <a href="users.html">Users &amp; Access</a>
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <p>FINAL YEAR PROJECT</p>
+
+                <h4>Motor laboratory</h4>
+
+                <p>Administrator · Demo</p>
+
+                <a href="index.html" class="logout-button">
+                    Log out
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="top-bar">
+
+                <p>Laboratory / Motor condition</p>
+
+                <div class="top-bar-right">
+                    <span class="demo-badge">Demo data</span>
+                    <p>23 Dec 2026</p>
+                    <span class="profile">AD</span>
+                </div>
+
+            </header>
+
+            <!-- Notifitions Content -->
+            <div class="page-content">
+                <div class="page-heading">
+
+
+                <div>
+                    <h1>Notifications</h1>
+                    <p>Review alerts and track acknowledgement through resolution.</p>
+                </div>
+            </div>
+
+            <!-- Notification Summary -->
+
+            <div class="notification-summary">
+
+                <div class="summary-item">
+                    <p>Open alerts</p>
+                    <h2 id="openCount">1</h2>
+                    <span>Require review</span>
+                </div>
+
+                <div class="summary-item">
+                    <p>Acknowledged</p>
+                    <h2 id="acknowledgedCount">1</h2>
+                    <span>Inspection in progress</span>
+                </div>
+
+                <div class="summary-item">
+                    <p>Resolved today</p>
+                    <h2 id="resolvedCount">1</h2>
+                    <span>Condition cleared</span>
+                </div>
+
+            </div>
+
+            <!-- Notification Filter -->
+
+            <div class="notification-filter">
+
+                <button class="alert-filter active" data-filter="all">
+                    All alerts
+                </button>
+
+                <button class="alert-filter" data-filter="open">
+                    Open
+                </button>
+
+                <button class="alert-filter" data-filter="acknowledged">
+                    Acknowledged
+                </button>
+
+                <button class="alert-filter" data-filter="resolved">
+                    Resolved
+                </button>
+
+            </div>
+
+            <!--  Notification Grid -->
+
+            <div class="notification-grid">
+
+                <!-- Recent Alerts -->
+
+                <div class="alert-list-card">
+
+                    <h3>Recent alerts</h3>
+
+                    <div id="alertList">
+
+                        <div class="alert-item selected">
+
+                            <div>
+                                <h4>Elevated vibration</h4>
+                                <p>MTR-01 · Threshold alert · 12:28</p>
+                            </div>
+
+                            <span class="alert-open">Open</span>
+
+                        </div>
+
+                        <div class="alert-item">
+
+                            <div>
+                                <h4>Current above warning limit</h4>
+                                <p>MTR-01 · Threshold alert · 11:48</p>
+                            </div>
+
+                            <span class="alert-acknowledged">
+                                Acknowledged
+                            </span>
+
+                        </div>
+
+                        <div class="alert-item">
+
+                            <div>
+                                <h4>Speed returned to range</h4>
+                                <p>MTR-01 · Threshold alert · 09:10</p>
+                            </div>
+
+                            <span class="alert-resolved">
+                                Resolved
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Alert Details -->
+
+                <div class="alert-detail-card" id="alertDetail">
+
+                    <span class="alert-open">
+                        Warning · Open
+                    </span>
+
+                    <h2>Elevated vibration</h2>
+
+                    <p>MTR-01 · Lab bench A</p>
+
+                    <div class="alert-detail-row">
+                        <span>Measured value</span>
+                        <strong>0.34 g</strong>
+                    </div>
+
+                    <div class="alert-detail-row">
+                        <span>Warning maximum</span>
+                        <strong>0.30 g</strong>
+                    </div>
+
+                    <div class="alert-detail-row">
+                        <span>Source</span>
+                        <strong>Threshold rule</strong>
+                    </div>
+
+                    <div class="alert-detail-row">
+                        <span>Triggered</span>
+                        <strong>23 Dec, 12:28</strong>
+                    </div>
+
+                    <div class="alert-detail-row">
+                        <span>Acknowledged by</span>
+                        <strong>—</strong>
+                    </div>
+
+                    <p class="alert-note">
+                        Review the motor signals before
+                        acknowledging this alert.
+                    </p>
+
+                    <div class="alert-actions">
+
+                        <button id="acknowledgeButton">
+                            Acknowledge
+                        </button>
+
+                        <a href="analysis.html" class="review-button">
+                            View analysis
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="notification-note">
+                Demo alerts. Resolution is recorded when
+                the condition clears.
+            </p>
+
+    </div> <!-- ปิด page-content -->
+
+    </main> <!-- ปิด main-content -->
+
+    </div> <!-- ปิด dashboard-container -->
+
+    <script src="notifications.js"></script>
+
+</body>
+</html>

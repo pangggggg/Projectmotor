@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MotorSense - Real-time Monitoring</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h2>◉ MotorSense</h2>
+                <p>MOTOR CONDITION ANALYSIS</p>
+            </div>
+
+            <p class="workspace-title">WORKSPACE</p>
+
+            <nav>
+                <a href="dashboard.html">Overview</a>
+                <a href="monitoring.html" class="active">Real-time monitoring</a>
+                <a href="historical.html">Historical data</a>
+                <a href="analysis.html">AI analysis</a>
+                <a href="notifications.html">Notifications</a>
+                <a href="settings.html">System settings</a>
+                <a href="users.html">Users &amp; Access</a>
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <p>FINAL YEAR PROJECT</p>
+
+                <h4>Motor laboratory</h4>
+
+                <p>Administrator · Demo</p>
+
+                <a href="index.html" class="logout-button">
+                    Log out
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="top-bar">
+
+                <p>Laboratory / Motor condition</p>
+
+                <div class="top-bar-right">
+                    <span class="demo-badge">Demo data</span>
+                    <p>23 Dec 2026</p>
+                    <span class="profile">AD</span>
+                </div>
+
+            </header>
+
+            <!-- Monitoring Content -->
+            <div class="page-content">
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Real-time monitoring</h1>
+                        <p>Follow electrical, rotational and vibration signals.</p>
+                    </div>
+
+                    <a href="historical.html" class="historical-button">
+                        Historical data
+                    </a>
+
+                </div>
+
+                <div class="monitoring-bar">
+
+                    <select class="motor-label" id="monitorMotor">
+                        <option value="MTR-01">MTR-01 · Lab bench A</option>
+                        
+                    </select>
+
+                    <span class="connection-status">
+                        Connected
+                    </span>
+
+                    <div class="monitoring-controls">
+
+                        <span id="lastSample">Last sample 12:30:00</span>
+
+                        <span>·</span>
+
+                        <span id="previewStatus">Preview paused</span>
+
+                        <button id="previewButton">
+                            Resume preview
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Sensor Cards -->
+
+                <div class="sensor-grid monitoring-summary">
+
+                    <div class="sensor-card">
+                        <strong>Electrical current</strong>
+
+                        <h2 id="monitorCurrent">
+                            4.82 <span>A</span>
+                        </h2>
+
+                        <p class="sensor-detail">
+                            Rated current 6.00 A
+                        </p>
+                    </div>
+
+                    <div class="sensor-card">
+                        <strong>Rotational speed</strong>
+
+                        <h2 id="monitorSpeed">
+                            1482 <span>rpm</span>
+                        </h2>
+
+                        <p class="sensor-detail">
+                            Rated speed 1500 rpm
+                        </p>
+                    </div>
+
+                    <div class="sensor-card">
+                        <strong>Vibration RMS · X</strong>
+
+                        <h2 id="monitorVibration">
+                            0.12 <span>g</span>
+                        </h2>
+
+                        <p class="sensor-detail">
+                            Y: 0.09 g , Z: 0.11 g
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Monitoring Charts -->
+
+                <div class="monitoring-grid">
+
+                    <!-- Current Chart -->
+
+                    <div class="monitoring-card">
+                        <h3>Electrical current</h3>
+                        <p>Current (A)</p>
+
+                        <div class="chart-container">
+                            <canvas id="currentChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Speed Chart -->
+
+                    <div class="monitoring-card">
+                        <h3>Rotational speed</h3>
+                        <p>Speed (rpm)</p>
+
+                        <div class="chart-container">
+                            <canvas id="speedChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Vibration Chart -->
+
+                    <div class="monitoring-card">
+                        <h3>Vibration · X axis</h3>
+                        <p>Acceleration RMS (g)</p>
+
+                        <div class="chart-container">
+                            <canvas id="vibrationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Electrical Details and Acquisition Status -->
+
+                <div class="details-grid">
+
+                    <!-- Electrical Details -->
+
+                    <div class="detail-card">
+
+                        <h3>Electrical details</h3>
+
+                        <table class="electrical-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Voltage</th>
+                                    <th>Power</th>
+                                    <th>Power factor</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>229.8 V</td>
+                                    <td>1,041 W</td>
+                                    <td>0.94</td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                        <p class="electrical-footer">
+                            Frequency 50.0 Hz
+                            &nbsp; · &nbsp;
+                            Energy 12.84 kWh
+                        </p>
+
+                    </div>
+
+                    <!-- Acquisition Status -->
+
+                    <div class="detail-card">
+
+                        <h3>Acquisition status</h3>
+
+                        <p class="connection-flow">
+                            ESP32-01 → Raspberry Pi → Database
+                        </p>
+
+                        <p class="device-description">
+                            Power meter SDM230 · Encoder · Accelerometer
+                        </p>
+
+                        <p class="mqtt-status">
+                            MQTT connected · Last received 12:30:00
+                        </p>
+
+                        <p class="acquisition-note">
+                            Connection and readings shown here are simulated.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+    </div>
+
+    </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="monitoring.js"></script>
+
+</body>
+
+</html>
